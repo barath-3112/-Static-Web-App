@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Course Registration</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f7f6; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; background-color: #28a745; color: white; padding: 12px; border: none; border-radius: 4px; margin-top: 20px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #218838; }
+        table { width: 100%; margin-top: 30px; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Course Registration</h2>
+    <form id="registrationForm">
+        <label for="studentName">Full Name</label>
+        <input type="text" id="studentName" placeholder="Enter student name" required>
+
+        <label for="studentID">Student ID</label>
+        <input type="text" id="studentID" placeholder="e.g. STU12345" required>
+
+        <label for="course">Select Course</label>
+        <select id="course">
+            <option value="Computer Science">Computer Science</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Data Science">Data Science</option>
+            <option value="Cyber Security">Cyber Security</option>
+        </select>
+
+        <button type="submit">Register Student</button>
+    </form>
+
+    <h3>Registered Students</h3>
+    <table id="studentTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Course</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Data will appear here -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+    // Basic logic to handle form submission locally for testing
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const id = document.getElementById('studentID').value;
+        const name = document.getElementById('studentName').value;
+        const course = document.getElementById('course').value;
+
+        const table = document.getElementById('studentTable').getElementsByTagName('tbody')[0];
+        const newRow = table.insertRow();
+
+        newRow.insertCell(0).innerText = id;
+        newRow.insertCell(1).innerText = name;
+        newRow.insertCell(2).innerText = course;
+
+        this.reset(); // Clear form
+    });
+</script>
+
+</body>
+</html>
